@@ -39,7 +39,7 @@ I'm open to an internship or an entry-level role in cybersecurity.
 | Level | Focus |
 |---|---|
 | ● **Solid** | SQL Injection · Broken Access Control · Burp Suite · Linux · Networking fundamentals (IP, ports, IDS/IPS) · HTTP and web fundamentals · Cryptography basics |
-| ◐ **In progress** | SSRF · Command Injection · CSRF |
+| ◐ **In progress** | SSRF · Command Injection |
 | ○ **Planned** | XSS · Authentication · Security Misconfiguration |
 
 **Recon and testing tools**
