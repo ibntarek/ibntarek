@@ -32,14 +32,14 @@ I'm open to an internship or an entry-level role in cybersecurity.
 - Hands-on practice on TryHackMe and Hack The Box
 - Recon workflow and tooling for bug bounty practice
 - Writing Arabic writeups with English technical terms
-- Next: a methodology and cheat sheets repository, and a small Python security headers checker
+- Building a methodology and cheat sheets collection, and planning a small Python security headers checker
 
 ## Skills
 
 | Level | Focus |
 |---|---|
 | ● **Solid** | SQL Injection · Broken Access Control · Burp Suite · Linux · Networking fundamentals (IP, ports, IDS/IPS) · HTTP and web fundamentals · Cryptography basics |
-| ◐ **In progress** | SSRF · Command Injection |
+| ◐ **In progress** | SSRF · Command Injection · CSRF |
 | ○ **Planned** | XSS · Authentication · Security Misconfiguration |
 
 **Recon and testing tools**
@@ -64,21 +64,24 @@ I'm open to an internship or an entry-level role in cybersecurity.
 
 ## Projects
 
-| Project | Description |
-|---|---|
-| [my-portfolio](https://github.com/ibntarek/my-portfolio) | Bilingual (Arabic and English) cybersecurity portfolio built with React, Vite and Tailwind CSS, with 3D elements, dark and light modes, and a writeups blog. [Live site](https://zead-portfolio.pages.dev) |
+Security projects currently in progress.
+
+| Project | Status | Description |
+|---|---|---|
+| **Methodology & Cheat Sheets** | In progress | My testing methodology in clear files: a recon checklist, step-by-step testing for each vulnerability, and the tool commands I learn. |
+| **Security Headers Checker** | Planned | A small Python tool that checks HTTP security headers (CSP, HSTS, X-Frame-Options) and prints a short report. |
 
 <details>
 <summary><b>University Projects</b></summary>
 
 <br>
 
-Educational games built as university projects.
+Educational projects built at university.
 
-| Project | Language | Description |
-|---|---|---|
-| [Digital-Security-Game-Project](https://github.com/ibntarek/Digital-Security-Game-Project) | HTML | Educational game that teaches digital security concepts |
-| [Arab-World-Explorer](https://github.com/ibntarek/Arab-World-Explorer) | JavaScript | Interactive educational game for exploring the Arab world |
+| Project | Description |
+|---|---|
+| [Digital-Security-Game-Project](https://github.com/ibntarek/Digital-Security-Game-Project) | Educational game that teaches digital security concepts |
+| [Heat-Transfer-Adventure-single](https://github.com/ibntarek/Heat-Transfer-Adventure-single) | Interactive educational game about heat transfer |
 
 </details>
 
