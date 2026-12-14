@@ -1,8 +1,4 @@
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="assets/banner-light.svg">
-  <img alt="Zead Ibn Tarek - Cybersecurity Intern, Web Application Security" src="assets/banner-dark.svg" width="100%">
-</picture>
+<img alt="Zead Ibn Tarek - Security Researcher, Web Application Security" src="assets/cover.jpg" width="100%">
 
 <p align="center">
   <b>زياد بن طارق</b><br>
@@ -39,7 +35,7 @@ I'm open to an internship or an entry-level role in cybersecurity.
 | Level | Focus |
 |---|---|
 | ● **Solid** | SQL Injection · Broken Access Control · Burp Suite · Linux · Networking fundamentals (IP, ports, IDS/IPS) · HTTP and web fundamentals · Cryptography basics |
-| ◐ **In progress** | SSRF · Command Injection |
+| ◐ **In progress** | SSRF · Command Injection · CSRF |
 | ○ **Planned** | XSS · Authentication · Security Misconfiguration |
 
 **Recon and testing tools**
