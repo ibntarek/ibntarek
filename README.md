@@ -1,8 +1,5 @@
-<img alt="Zead Ibn Tarek - Security Researcher, Web Application Security" src="assets/cover.jpg" width="100%">
-
 <p align="center">
-  <b>زياد بن طارق</b><br>
-  <sub>Learning web application security and bug bounty hunting through hands-on labs and real practice.</sub>
+  <img src="assets/hero.svg" width="100%" alt="Zead Ibn Tarek - Security Researcher, Web Application Security">
 </p>
 
 <p align="center">
@@ -12,60 +9,15 @@
   <a href="mailto:zead.ibntarek@gmail.com"><img alt="Email" src="https://img.shields.io/badge/Email-0297DE?style=for-the-badge"></a>
 </p>
 
----
+<img src="assets/about.svg" width="100%" alt="About: recent activity and current status">
 
-## About
+<p align="center" dir="rtl">زياد بن طارق · أشارك ما أتعلمه في الأمن السيبراني باللغة العربية، مع إبقاء المصطلحات التقنية بالإنجليزية.</p>
 
-I'm a self-directed learner building practical cybersecurity skills, focused on **web application security** and **bug bounty hunting**. I learn by doing: solving labs, practicing recon, and documenting what I find in clear, reusable writeups.
+<img src="assets/now.svg" width="100%" alt="Currently working on: web application security, hands-on practice, recon workflow, Arabic writeups and cheat sheets">
 
-I'm open to an internship or an entry-level role in cybersecurity.
+<img src="assets/skills.svg" width="100%" alt="Skills: solid, in progress and planned, plus recon tools and everyday tools">
 
-<p dir="rtl">أشارك ما أتعلمه في الأمن السيبراني باللغة العربية، مع إبقاء المصطلحات التقنية بالإنجليزية.</p>
-
-## What I'm Working On
-
-- Web application security fundamentals (OWASP Top 10) through PortSwigger Web Academy labs
-- Hands-on practice on TryHackMe and Hack The Box
-- Recon workflow and tooling for bug bounty practice
-- Writing Arabic writeups with English technical terms
-- Building a methodology and cheat sheets collection, and planning a small Python security headers checker
-
-## Skills
-
-| Level | Focus |
-|---|---|
-| ● **Solid** | SQL Injection · Broken Access Control · Burp Suite · Linux · Networking fundamentals (IP, ports, IDS/IPS) · HTTP and web fundamentals · Cryptography basics |
-| ◐ **In progress** | SSRF · Command Injection · CSRF |
-| ○ **Planned** | XSS · Authentication · Security Misconfiguration |
-
-**Recon and testing tools**
-
-![Burp Suite](https://img.shields.io/badge/Burp_Suite-0297DE?style=flat-square)
-![Nmap](https://img.shields.io/badge/Nmap-0297DE?style=flat-square)
-![ffuf](https://img.shields.io/badge/ffuf-0297DE?style=flat-square)
-![Nuclei](https://img.shields.io/badge/Nuclei-0297DE?style=flat-square)
-![Subfinder](https://img.shields.io/badge/Subfinder-0297DE?style=flat-square)
-![httpx](https://img.shields.io/badge/httpx-0297DE?style=flat-square)
-![Katana](https://img.shields.io/badge/Katana-0297DE?style=flat-square)
-
-**Languages and everyday tools**
-
-![Linux](https://img.shields.io/badge/Linux-FC734D?style=flat-square)
-![Python](https://img.shields.io/badge/Python-FC734D?style=flat-square)
-![HTML](https://img.shields.io/badge/HTML5-FC734D?style=flat-square)
-![CSS](https://img.shields.io/badge/CSS3-FC734D?style=flat-square)
-![JavaScript](https://img.shields.io/badge/JavaScript-FC734D?style=flat-square)
-![Git](https://img.shields.io/badge/Git-FC734D?style=flat-square)
-![GitHub](https://img.shields.io/badge/GitHub-FC734D?style=flat-square)
-
-## Projects
-
-Security projects currently in progress.
-
-| Project | Status | Description |
-|---|---|---|
-| **Methodology & Cheat Sheets** | In progress | My testing methodology in clear files: a recon checklist, step-by-step testing for each vulnerability, and the tool commands I learn. |
-| **Security Headers Checker** | Planned | A small Python tool that checks HTTP security headers (CSP, HSTS, X-Frame-Options) and prints a short report. |
+<img src="assets/projects.svg" width="100%" alt="Projects in progress: Methodology and Cheat Sheets, Security Headers Checker">
 
 <details>
 <summary><b>University Projects</b></summary>
@@ -81,12 +33,10 @@ Educational projects built at university.
 
 </details>
 
-## Blog
+<img src="assets/stats.svg" width="100%" alt="GitHub stats: commits, repositories, languages and recent activity">
 
-My blog is where I share what I learn: step-by-step writeups of labs and vulnerabilities, security concepts explained from the ground up, and notes from my own practice. Posts are written in Arabic, with technical terms kept in English, and are organised by category: Web, Vulnerabilities, Networks, Cryptography and Security, and Operating Systems.
+<img src="assets/blog.svg" width="100%" alt="Blog: writeups, concepts and notes written in Arabic with English technical terms">
 
-**[Read the blog →](https://zead-portfolio.pages.dev/blog)**
+<p align="center"><b><a href="https://zead-portfolio.pages.dev/blog">Read the blog →</a></b></p>
 
----
-
-<p align="center"><i>Security research is done only on authorized targets and within program rules.</i></p>
+<img src="assets/footer.svg" width="100%" alt="git push origin main. Security research is done only on authorized targets and within program rules.">
