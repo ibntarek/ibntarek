@@ -1,23 +1,21 @@
-<p align="center">
-  <img src="assets/hero.svg" width="100%" alt="Zead Ibn Tarek - Security Researcher, Web Application Security">
-</p>
+<a href="https://zead-portfolio.pages.dev"><img src="assets/hero.svg" width="100%" alt="Zead, Security Researcher, Web Application Security"></a>
 
 <p align="center">
-  <a href="https://zead-portfolio.pages.dev"><img alt="Portfolio" src="https://img.shields.io/badge/Portfolio-0297DE?style=for-the-badge"></a>
-  <a href="https://zead-portfolio.pages.dev/blog"><img alt="Blog" src="https://img.shields.io/badge/Blog-FC734D?style=for-the-badge"></a>
-  <a href="https://www.linkedin.com/in/zead-ibntarek"><img alt="LinkedIn" src="https://img.shields.io/badge/LinkedIn-0297DE?style=for-the-badge"></a>
-  <a href="mailto:zead.ibntarek@gmail.com"><img alt="Email" src="https://img.shields.io/badge/Email-0297DE?style=for-the-badge"></a>
+  <a href="https://zead-portfolio.pages.dev"><img src="assets/btn-portfolio.svg" width="170" alt="Portfolio"></a>
+  <a href="https://zead-portfolio.pages.dev/blog"><img src="assets/btn-blog.svg" width="170" alt="Blog"></a>
+  <a href="https://www.linkedin.com/in/zead-ibntarek"><img src="assets/btn-linkedin.svg" width="170" alt="LinkedIn"></a>
+  <a href="mailto:zead.ibntarek@gmail.com"><img src="assets/btn-email.svg" width="170" alt="Email"></a>
 </p>
 
-<img src="assets/about.svg" width="100%" alt="About: recent activity and current status">
+<a href="https://zead-portfolio.pages.dev"><img src="assets/about.svg" width="100%" alt="About: recent activity and current status"></a>
 
-<p align="center" dir="rtl">زياد بن طارق · أشارك ما أتعلمه في الأمن السيبراني باللغة العربية، مع إبقاء المصطلحات التقنية بالإنجليزية.</p>
+<p align="center" dir="rtl">أشارك ما أتعلمه في الأمن السيبراني باللغة العربية، مع إبقاء المصطلحات التقنية بالإنجليزية.</p>
 
-<img src="assets/now.svg" width="100%" alt="Currently working on: web application security, hands-on practice, recon workflow, Arabic writeups and cheat sheets">
+<a href="https://zead-portfolio.pages.dev"><img src="assets/now.svg" width="100%" alt="Currently working on"></a>
 
-<img src="assets/skills.svg" width="100%" alt="Skills: solid, in progress and planned, plus recon tools and everyday tools">
+<a href="https://zead-portfolio.pages.dev"><img src="assets/skills.svg" width="100%" alt="Skills and tools shown as icons"></a>
 
-<img src="assets/projects.svg" width="100%" alt="Projects in progress: Methodology and Cheat Sheets, Security Headers Checker">
+<a href="https://github.com/ibntarek?tab=repositories"><img src="assets/projects.svg" width="100%" alt="Projects in progress"></a>
 
 <details>
 <summary><b>University Projects</b></summary>
@@ -33,10 +31,10 @@ Educational projects built at university.
 
 </details>
 
-<img src="assets/stats.svg" width="100%" alt="GitHub stats: commits, repositories, languages and recent activity">
+<a href="https://github.com/ibntarek"><img src="assets/stats.svg" width="100%" alt="GitHub stats: commits, repositories, languages and recent activity"></a>
 
-<img src="assets/blog.svg" width="100%" alt="Blog: writeups, concepts and notes written in Arabic with English technical terms">
+<a href="https://zead-portfolio.pages.dev/blog"><img src="assets/blog.svg" width="100%" alt="Blog: writeups, concepts and notes"></a>
 
-<p align="center"><b><a href="https://zead-portfolio.pages.dev/blog">Read the blog →</a></b></p>
+<a href="https://zead-portfolio.pages.dev"><img src="assets/footer.svg" width="100%" alt="git push origin main"></a>
 
-<img src="assets/footer.svg" width="100%" alt="git push origin main. Security research is done only on authorized targets and within program rules.">
+<p align="center"><sub><i>Security research is done only on authorized targets and within program rules.</i></sub></p>
