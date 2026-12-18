@@ -78,23 +78,43 @@ def mix(c1, c2, t):
     return "#%02x%02x%02x" % tuple(round(a[i] + (b[i] - a[i]) * t) for i in range(3))
 
 
+import random
+PF = {
+ "S": ["01111","10000","10000","01110","00001","00001","11110"],
+ "T": ["11111","00100","00100","00100","00100","00100","00100"],
+ "A": ["01110","10001","10001","11111","10001","10001","10001"],
+}
+
+
+def pixel_word(txt, x0, y0, c, rnd):
+    pal = ["#7DD3FF", "#5CC8FF", "#35B2F2", "#1FA5E8", "#0297DE", "#0288CB", "#0279B8"]
+    out, x = "", x0
+    for ch in txt.upper():
+        for ry, row in enumerate(PF[ch]):
+            for cx, v in enumerate(row):
+                if v == "1":
+                    out += (f'<rect class="fade" style="animation-delay:{0.1 + rnd.random()*0.9:.2f}s" '
+                            f'x="{x + cx*c:.1f}" y="{y0 + ry*c:.1f}" width="{c-0.9:.1f}" height="{c-0.9:.1f}" rx="1" fill="{pal[ry]}"/>')
+        x += 6 * c
+    return out
+
+
 def render(d):
+    rnd = random.Random(5)
     H = 316
     o = f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="GitHub stats: commits, repositories, languages and recent activity">
 <style>
 text{{font-family:{FONT}}}
-.pop{{opacity:0;transform-box:fill-box;transform-origin:center;animation:pop .5s cubic-bezier(.3,1.5,.5,1) forwards}}
-.left{{opacity:0;animation:left .8s cubic-bezier(.2,.8,.2,1) forwards}}
+.left{{opacity:0;animation:dis 1s ease-out forwards}}
 .fade{{opacity:0;animation:fade .8s ease-out forwards}}
 .top{{animation:pulse 2s ease-in-out infinite}}
-@keyframes pop{{from{{opacity:0;transform:scale(.3)}}to{{opacity:1;transform:scale(1)}}}}
-@keyframes left{{from{{opacity:0;transform:translateX(-34px)}}to{{opacity:1;transform:none}}}}
+@keyframes dis{{from{{opacity:0;filter:blur(6px)}}to{{opacity:1;filter:blur(0)}}}}
 @keyframes fade{{to{{opacity:1}}}}
 @keyframes pulse{{0%,100%{{opacity:.6}}50%{{opacity:1}}}}
 </style>
 <rect width="{W}" height="{H}" fill="{BG}"/>
-<g class="left" style="animation-delay:.05s"><rect x="32" y="27" width="13" height="13" rx="2" fill="{ORANGE}"/>
-<text x="54" y="40" font-size="20" font-weight="700" fill="{TEXT}">stats</text></g>
+<rect class="fade" style="animation-delay:.1s" x="32" y="31" width="13" height="13" rx="2" fill="{ORANGE}"/>
+{pixel_word("stats", 54, 18, 5.5, rnd)}
 '''
     # --- bars: each square pops in from the bottom up --------------------
     bars = [("commits", d["commits"]), ("repos", d["repos"]), ("PRs", d["prs"]), ("issues", d["issues"])]
@@ -108,7 +128,7 @@ text{{font-family:{FONT}}}
             y = base - (r + 1) * (CH + GAP) + GAP
             t = r / max(ROWS - 1, 1)
             col = ORANGE if r == rows - 1 and rows > 1 else mix(BLUE, LBLUE, t)
-            cls = "pop top" if False else "pop"
+            cls = "fade"
             delay = 0.3 + i * 0.12 + r * 0.06
             rect = f'<rect class="{cls}" style="animation-delay:{delay:.2f}s" x="{x}" y="{y}" width="56" height="{CH}" rx="2" fill="{col}"/>'
             if r == rows - 1 and rows > 1:
@@ -116,7 +136,7 @@ text{{font-family:{FONT}}}
             else:
                 o += rect
         if rows == 0:
-            o += f'<rect class="pop" style="animation-delay:{0.3+i*0.12:.2f}s" x="{x+.5}" y="{base-CH+GAP+.5}" width="55" height="{CH-1}" rx="2" fill="none" stroke="{DIM}" stroke-opacity=".6"/>'
+            o += f'<rect class="fade" style="animation-delay:{0.3+i*0.12:.2f}s" x="{x+.5}" y="{base-CH+GAP+.5}" width="55" height="{CH-1}" rx="2" fill="none" stroke="{DIM}" stroke-opacity=".6"/>'
         top = base - rows * (CH + GAP) + GAP if rows else base - CH + GAP
         o += f'<g class="fade" style="animation-delay:{0.5+i*0.12:.2f}s"><text x="{x+28}" y="{top-8}" font-size="16" font-weight="700" fill="{TEXT}" text-anchor="middle">{v:,}</text></g>'
         o += f'<g class="fade" style="animation-delay:{0.5+i*0.12:.2f}s"><text x="{x+28}" y="{base+24}" font-size="12" fill="{DIM}" text-anchor="middle">{esc(name)}</text></g>'
@@ -137,7 +157,7 @@ text{{font-family:{FONT}}}
         cells += [palette[idx]] * n
     for n, col in enumerate(cells):
         cx, cy = n // 10, n % 10
-        o += f'<rect class="pop" style="animation-delay:{0.4+cx*0.07+cy*0.01:.2f}s" x="{380 + cx*16}" y="{70 + cy*16}" width="14" height="14" rx="2" fill="{col}"/>'
+        o += f'<rect class="fade" style="animation-delay:{0.4+rnd.random()*1.5:.2f}s" x="{380 + cx*16}" y="{70 + cy*16}" width="14" height="14" rx="2" fill="{col}"/>'
     for idx, (k, v) in enumerate(shown):
         y = 84 + idx * 26
         pct = 100 * v / total
@@ -156,7 +176,7 @@ text{{font-family:{FONT}}}
             if n: active += 1
             lvl = 0 if n == 0 else 1 if n < 2 else 2 if n < 5 else 3 if n < 10 else 4
             col = {0: "#0B1620", 1: mix(BLUE, BG, .45), 2: BLUE, 3: LBLUE, 4: ORANGE}[lvl]
-            o += f'<rect class="pop" style="animation-delay:{0.5+w*0.06+dow*0.01:.2f}s" x="{712 + w*16}" y="{70 + dow*16}" width="14" height="14" rx="2" fill="{col}"/>'
+            o += f'<rect class="fade" style="animation-delay:{0.4+rnd.random()*1.5:.2f}s" x="{712 + w*16}" y="{70 + dow*16}" width="14" height="14" rx="2" fill="{col}"/>'
     best = cur = run = 0
     day = start
     while day <= today:
