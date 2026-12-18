@@ -14,7 +14,7 @@ USER = os.environ.get("STATS_USER") or os.environ.get("GITHUB_REPOSITORY_OWNER")
 TOKEN = os.environ.get("GITHUB_TOKEN", "")
 OUT = os.environ.get("STATS_OUT", "assets/stats.svg")
 
-BG, PANEL, BORDER, TEXT, DIM = "#02070A", "#08121A", "#1B2939", "#F5F7FA", "#8995A7"
+BG, PANEL, BORDER, TEXT, DIM = "#000000", "#08121A", "#1B2939", "#F5F7FA", "#8995A7"
 BLUE, ORANGE, LBLUE, PURPLE = "#0297DE", "#FC734D", "#5CC8FF", "#9B5CFF"
 FONT = "ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace"
 W = 960
@@ -79,26 +79,28 @@ def mix(c1, c2, t):
 
 
 def render(d):
-    H = 338
+    H = 316
     o = f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="GitHub stats: commits, repositories, languages and recent activity">
 <style>
 text{{font-family:{FONT}}}
-.tw1{{animation:tw 3.2s ease-in-out infinite}}
-.tw2{{animation:tw 4.6s ease-in-out infinite;animation-delay:-1.3s}}
-@keyframes tw{{0%,100%{{opacity:.6}}50%{{opacity:1}}}}
+.pop{{opacity:0;transform-box:fill-box;transform-origin:center;animation:pop .5s cubic-bezier(.3,1.5,.5,1) forwards}}
+.left{{opacity:0;animation:left .8s cubic-bezier(.2,.8,.2,1) forwards}}
+.fade{{opacity:0;animation:fade .8s ease-out forwards}}
+.top{{animation:pulse 2s ease-in-out infinite}}
+@keyframes pop{{from{{opacity:0;transform:scale(.3)}}to{{opacity:1;transform:scale(1)}}}}
+@keyframes left{{from{{opacity:0;transform:translateX(-34px)}}to{{opacity:1;transform:none}}}}
+@keyframes fade{{to{{opacity:1}}}}
+@keyframes pulse{{0%,100%{{opacity:.6}}50%{{opacity:1}}}}
 </style>
-<defs><pattern id="g" width="16" height="16" patternUnits="userSpaceOnUse"><rect x="3" y="3" width="10" height="10" rx="2" fill="{BLUE}" opacity=".05"/></pattern></defs>
-<rect width="{W}" height="{H}" rx="14" fill="{BG}"/><rect width="{W}" height="{H}" rx="14" fill="url(#g)"/>
-<rect x=".5" y=".5" width="{W-1}" height="{H-1}" rx="14" fill="none" stroke="{BORDER}"/>
-<rect x="32" y="29" width="11" height="11" rx="2" fill="{ORANGE}"/>
-<text x="52" y="40" font-size="17" font-weight="700" fill="{TEXT}">stats</text>
-<text x="118" y="40" font-size="14" fill="{DIM}">git shortlog --summary</text>
+<rect width="{W}" height="{H}" fill="{BG}"/>
+<g class="left" style="animation-delay:.05s"><rect x="32" y="27" width="13" height="13" rx="2" fill="{ORANGE}"/>
+<text x="54" y="40" font-size="20" font-weight="700" fill="{TEXT}">stats</text></g>
 '''
-    # --- bars -------------------------------------------------------------
+    # --- bars: each square pops in from the bottom up --------------------
     bars = [("commits", d["commits"]), ("repos", d["repos"]), ("PRs", d["prs"]), ("issues", d["issues"])]
     mx = max(v for _, v in bars) or 1
     ROWS, CH, GAP = 10, 14, 3
-    base = 262
+    base = 246
     for i, (name, v) in enumerate(bars):
         x = 40 + i * 84
         rows = 0 if v == 0 else max(1, round(ROWS * math.sqrt(v / mx)))
@@ -106,24 +108,26 @@ text{{font-family:{FONT}}}
             y = base - (r + 1) * (CH + GAP) + GAP
             t = r / max(ROWS - 1, 1)
             col = ORANGE if r == rows - 1 and rows > 1 else mix(BLUE, LBLUE, t)
-            cls = ' class="tw1"' if r == rows - 1 else ""
-            o += f'<rect{cls} x="{x}" y="{y}" width="56" height="{CH}" rx="2" fill="{col}"/>'
+            cls = "pop top" if False else "pop"
+            delay = 0.3 + i * 0.12 + r * 0.06
+            rect = f'<rect class="{cls}" style="animation-delay:{delay:.2f}s" x="{x}" y="{y}" width="56" height="{CH}" rx="2" fill="{col}"/>'
+            if r == rows - 1 and rows > 1:
+                o += f'<g class="top" style="animation-delay:{i*0.3:.1f}s">{rect}</g>'
+            else:
+                o += rect
         if rows == 0:
-            o += f'<rect x="{x+.5}" y="{base-CH+GAP+.5}" width="55" height="{CH-1}" rx="2" fill="none" stroke="{DIM}" stroke-opacity=".6"/>'
+            o += f'<rect class="pop" style="animation-delay:{0.3+i*0.12:.2f}s" x="{x+.5}" y="{base-CH+GAP+.5}" width="55" height="{CH-1}" rx="2" fill="none" stroke="{DIM}" stroke-opacity=".6"/>'
         top = base - rows * (CH + GAP) + GAP if rows else base - CH + GAP
-        o += f'<text x="{x+28}" y="{top-8}" font-size="15" font-weight="700" fill="{TEXT}" text-anchor="middle">{v:,}</text>'
-        o += f'<text x="{x+28}" y="{base+24}" font-size="12" fill="{DIM}" text-anchor="middle">{esc(name)}</text>'
-    # --- languages --------------------------------------------------------
-    o += f'<text x="380" y="76" font-size="13" fill="{DIM}">languages</text>'
+        o += f'<g class="fade" style="animation-delay:{0.5+i*0.12:.2f}s"><text x="{x+28}" y="{top-8}" font-size="16" font-weight="700" fill="{TEXT}" text-anchor="middle">{v:,}</text></g>'
+        o += f'<g class="fade" style="animation-delay:{0.5+i*0.12:.2f}s"><text x="{x+28}" y="{base+24}" font-size="12" fill="{DIM}" text-anchor="middle">{esc(name)}</text></g>'
+    # --- languages: grid fills column by column ---------------------------
     langs = sorted(d["langs"].items(), key=lambda kv: -kv[1])
     total = sum(v for _, v in langs) or 1
     palette = [ORANGE, BLUE, LBLUE, PURPLE, "#3E5C76"]
-    top5 = langs[:4]
+    top4 = langs[:4]
     rest = sum(v for _, v in langs[4:])
-    shown = [(k, v) for k, v in top5] + ([("Other", rest)] if rest else [])
-    counts = []
-    for k, v in shown:
-        counts.append(max(1, round(100 * v / total)) if v else 0)
+    shown = list(top4) + ([("Other", rest)] if rest else [])
+    counts = [max(1, round(100 * v / total)) if v else 0 for _, v in shown]
     while sum(counts) > 100:
         counts[counts.index(max(counts))] -= 1
     while sum(counts) < 100 and counts:
@@ -133,14 +137,13 @@ text{{font-family:{FONT}}}
         cells += [palette[idx]] * n
     for n, col in enumerate(cells):
         cx, cy = n // 10, n % 10
-        o += f'<rect x="{380 + cx*16}" y="{92 + cy*16}" width="14" height="14" rx="2" fill="{col}"/>'
+        o += f'<rect class="pop" style="animation-delay:{0.4+cx*0.07+cy*0.01:.2f}s" x="{380 + cx*16}" y="{70 + cy*16}" width="14" height="14" rx="2" fill="{col}"/>'
     for idx, (k, v) in enumerate(shown):
-        y = 106 + idx * 26
+        y = 84 + idx * 26
         pct = 100 * v / total
-        o += f'<rect x="566" y="{y-10}" width="11" height="11" rx="2" fill="{palette[idx]}"/>'
-        o += f'<text x="584" y="{y}" font-size="12" fill="{TEXT}">{esc(k)}</text><text x="698" y="{y}" font-size="12" fill="{DIM}" text-anchor="end">{pct:.1f}%</text>'
+        o += (f'<g class="left" style="animation-delay:{0.8+idx*0.12:.2f}s"><rect x="566" y="{y-10}" width="11" height="11" rx="2" fill="{palette[idx]}"/>'
+              f'<text x="584" y="{y}" font-size="12" fill="{TEXT}">{esc(k)}</text><text x="698" y="{y}" font-size="12" fill="{DIM}" text-anchor="end">{pct:.1f}%</text></g>')
     # --- activity (last 13 weeks) ----------------------------------------
-    o += f'<text x="712" y="76" font-size="13" fill="{DIM}">activity, last 90 days</text>'
     today = d["today"]
     start = today - timedelta(days=(today.weekday() + 1) % 7 + 7 * 12)
     active = 0
@@ -152,27 +155,23 @@ text{{font-family:{FONT}}}
             n = d["days"].get(day, 0)
             if n: active += 1
             lvl = 0 if n == 0 else 1 if n < 2 else 2 if n < 5 else 3 if n < 10 else 4
-            col = {0: "#0D1A25", 1: mix(BLUE, BG, .45), 2: BLUE, 3: LBLUE, 4: ORANGE}[lvl]
-            o += f'<rect x="{712 + w*16}" y="{92 + dow*16}" width="14" height="14" rx="2" fill="{col}"/>'
-    # streaks inside the window
-    best = cur = 0
-    run = 0
+            col = {0: "#0B1620", 1: mix(BLUE, BG, .45), 2: BLUE, 3: LBLUE, 4: ORANGE}[lvl]
+            o += f'<rect class="pop" style="animation-delay:{0.5+w*0.06+dow*0.01:.2f}s" x="{712 + w*16}" y="{70 + dow*16}" width="14" height="14" rx="2" fill="{col}"/>'
+    best = cur = run = 0
     day = start
     while day <= today:
-        if d["days"].get(day, 0): run += 1; best = max(best, run)
-        else: run = 0
+        if d["days"].get(day, 0):
+            run += 1; best = max(best, run)
+        else:
+            run = 0
         day += timedelta(days=1)
     day = today if d["days"].get(today, 0) else today - timedelta(days=1)
     while d["days"].get(day, 0):
         cur += 1
         day -= timedelta(days=1)
-    if d.get("mock"):
-        o += f'<text x="712" y="226" font-size="12" fill="{TEXT}">updates every day</text>'
-        o += f'<text x="712" y="246" font-size="12" fill="{DIM}">first run fills this in</text>'
-    else:
-        o += f'<text x="712" y="226" font-size="12" fill="{TEXT}">{active} active days</text>'
-        o += f'<text x="712" y="246" font-size="12" fill="{DIM}">longest streak {best}d · now {cur}d</text>'
-    o += f'<text x="32" y="{H-18}" font-size="11" fill="{DIM}">public data · commits, PRs and issues are all-time · updated {today.isoformat()}</text>'
+    if not d.get("mock"):
+        o += f'<g class="fade" style="animation-delay:1.4s"><text x="712" y="206" font-size="13" fill="{TEXT}">{active} active days</text>'
+        o += f'<text x="712" y="228" font-size="13" fill="{TEXT}">{cur} day streak</text></g>'
     return o + "</svg>\n"
 
 
