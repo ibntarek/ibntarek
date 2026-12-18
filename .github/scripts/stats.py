@@ -101,7 +101,7 @@ def pixel_word(txt, x0, y0, c, rnd):
 
 def render(d):
     rnd = random.Random(5)
-    H = 316
+    H = 332
     o = f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="GitHub stats: commits, repositories, languages and recent activity">
 <style>
 text{{font-family:{FONT}}}
@@ -120,7 +120,7 @@ text{{font-family:{FONT}}}
     bars = [("commits", d["commits"]), ("repos", d["repos"]), ("PRs", d["prs"]), ("issues", d["issues"])]
     mx = max(v for _, v in bars) or 1
     ROWS, CH, GAP = 10, 14, 3
-    base = 246
+    base = 262
     for i, (name, v) in enumerate(bars):
         x = 40 + i * 84
         rows = 0 if v == 0 else max(1, round(ROWS * math.sqrt(v / mx)))
@@ -157,9 +157,9 @@ text{{font-family:{FONT}}}
         cells += [palette[idx]] * n
     for n, col in enumerate(cells):
         cx, cy = n // 10, n % 10
-        o += f'<rect class="fade" style="animation-delay:{0.4+rnd.random()*1.5:.2f}s" x="{380 + cx*16}" y="{70 + cy*16}" width="14" height="14" rx="2" fill="{col}"/>'
+        o += f'<rect class="fade" style="animation-delay:{0.4+rnd.random()*1.5:.2f}s" x="{380 + cx*16}" y="{86 + cy*16}" width="14" height="14" rx="2" fill="{col}"/>'
     for idx, (k, v) in enumerate(shown):
-        y = 84 + idx * 26
+        y = 100 + idx * 26
         pct = 100 * v / total
         o += (f'<g class="left" style="animation-delay:{0.8+idx*0.12:.2f}s"><rect x="566" y="{y-10}" width="11" height="11" rx="2" fill="{palette[idx]}"/>'
               f'<text x="584" y="{y}" font-size="12" fill="{TEXT}">{esc(k)}</text><text x="698" y="{y}" font-size="12" fill="{DIM}" text-anchor="end">{pct:.1f}%</text></g>')
@@ -176,7 +176,7 @@ text{{font-family:{FONT}}}
             if n: active += 1
             lvl = 0 if n == 0 else 1 if n < 2 else 2 if n < 5 else 3 if n < 10 else 4
             col = {0: "#0B1620", 1: mix(BLUE, BG, .45), 2: BLUE, 3: LBLUE, 4: ORANGE}[lvl]
-            o += f'<rect class="fade" style="animation-delay:{0.4+rnd.random()*1.5:.2f}s" x="{712 + w*16}" y="{70 + dow*16}" width="14" height="14" rx="2" fill="{col}"/>'
+            o += f'<rect class="fade" style="animation-delay:{0.4+rnd.random()*1.5:.2f}s" x="{712 + w*16}" y="{86 + dow*16}" width="14" height="14" rx="2" fill="{col}"/>'
     best = cur = run = 0
     day = start
     while day <= today:
@@ -190,8 +190,8 @@ text{{font-family:{FONT}}}
         cur += 1
         day -= timedelta(days=1)
     if not d.get("mock"):
-        o += f'<g class="fade" style="animation-delay:1.4s"><text x="712" y="206" font-size="13" fill="{TEXT}">{active} active days</text>'
-        o += f'<text x="712" y="228" font-size="13" fill="{TEXT}">{cur} day streak</text></g>'
+        o += f'<g class="fade" style="animation-delay:1.4s"><text x="712" y="222" font-size="13" fill="{TEXT}">{active} active days</text>'
+        o += f'<text x="712" y="244" font-size="13" fill="{TEXT}">{cur} day streak</text></g>'
     return o + "</svg>\n"
 
 
