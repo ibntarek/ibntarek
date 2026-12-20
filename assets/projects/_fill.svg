@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="176" viewBox="0 0 480 176" role="img" aria-label="">
+<style>
+text{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace}
+.fade{opacity:0;animation:fade .9s ease-out forwards}
+.dis{opacity:0;animation:dis 1s ease-out forwards}
+.bob{animation:bob 3.6s ease-in-out infinite}
+.pulse{animation:pulse 2.2s ease-in-out infinite}
+@keyframes fade{to{opacity:1}}
+@keyframes dis{from{opacity:0;filter:blur(6px)}to{opacity:1;filter:blur(0)}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@keyframes pulse{0%,100%{opacity:.6}50%{opacity:1}}
+</style>
+<rect width="480" height="176" fill="#000000"/>
+</svg>
