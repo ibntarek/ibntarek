@@ -1,4 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="210" height="64" viewBox="0 0 210 64" role="img" aria-label="Blog">
-<rect width="210" height="64" fill="#000000"/>
-<rect x="6" y="6" width="198" height="52" rx="14" fill="#FC734D" fill-opacity=".12" stroke="#FC734D" stroke-width="2"/><style>text{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace}</style><g transform="translate(26.0,16) scale(1.333)" opacity="1"><g fill="none" stroke="#FC734D" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M13 21h8" />
-  <path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z" /></g></g><text x="86" y="40" font-size="19" font-weight="700" fill="#F5F7FA">Blog</text></svg>
