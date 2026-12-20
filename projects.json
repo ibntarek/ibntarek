@@ -1,0 +1,47 @@
+{
+  "sections": [
+    {
+      "title": "projects",
+      "items": [
+        {
+          "name": "Personal Website",
+          "description": "My cybersecurity website with projects, writeups and an Arabic and English interface.",
+          "status": "in progress",
+          "url": "https://github.com/ibntarek/my-portfolio",
+          "icon": "globe"
+        },
+        {
+          "name": "Methodology & Cheat Sheets",
+          "description": "A recon checklist, step-by-step tests for each vulnerability, and my tool commands.",
+          "status": "in progress",
+          "icon": "book-open"
+        },
+        {
+          "name": "Security Headers Checker",
+          "description": "A small Python tool that checks HTTP security headers and prints a clear report.",
+          "status": "planned",
+          "icon": "shield-check"
+        }
+      ]
+    },
+    {
+      "title": "university",
+      "items": [
+        {
+          "name": "Digital Security Game",
+          "description": "An educational game that teaches digital security concepts through play.",
+          "status": "completed",
+          "url": "https://github.com/ibntarek/Digital-Security-Game-Project",
+          "icon": "gamepad-2"
+        },
+        {
+          "name": "Heat Transfer Adventure",
+          "description": "An interactive educational game about heat transfer, built as a university project.",
+          "status": "completed",
+          "url": "https://github.com/ibntarek/Heat-Transfer-Adventure-single",
+          "icon": "thermometer"
+        }
+      ]
+    }
+  ]
+}
