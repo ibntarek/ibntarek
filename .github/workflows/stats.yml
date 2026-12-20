@@ -1,4 +1,4 @@
-name: Update stats
+name: Update profile
 
 on:
   schedule:
@@ -7,6 +7,7 @@ on:
   push:
     branches: [main]
     paths:
+      - "projects.json"
       - ".github/scripts/**"
       - ".github/workflows/stats.yml"
 
@@ -14,25 +15,33 @@ permissions:
   contents: write
 
 jobs:
-  stats:
+  update:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+
+      - name: Remove files from earlier versions
+        run: |
+          git rm -q -f --ignore-unmatch assets/cover.jpg assets/page.svg assets/now.svg assets/projects.svg assets/university.svg \
+            assets/btn-portfolio.svg assets/btn-linkedin.svg assets/btn-email.svg
 
       - name: Refresh assets/stats.svg
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python3 .github/scripts/stats.py
 
-      - name: Rebuild assets/page.svg
+      - name: Rebuild the page images
         run: python3 .github/scripts/compose.py
+
+      - name: Rebuild project cards and README.md
+        run: python3 .github/scripts/projects.py
 
       - name: Commit if changed
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/stats.svg assets/page.svg
+          git add -A assets README.md
           if ! git diff --cached --quiet; then
-            git commit -m "chore: update stats"
+            git commit -m "chore: update profile"
             git push
           fi
