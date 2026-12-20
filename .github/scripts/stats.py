@@ -14,7 +14,7 @@ USER = os.environ.get("STATS_USER") or os.environ.get("GITHUB_REPOSITORY_OWNER")
 TOKEN = os.environ.get("GITHUB_TOKEN", "")
 OUT = os.environ.get("STATS_OUT", "assets/stats.svg")
 
-BG, PANEL, BORDER, TEXT, DIM = "#000000", "#08121A", "#1B2939", "#F5F7FA", "#8995A7"
+BG, PANEL, BORDER, TEXT, DIM = "#000000", "#08121A", "#1B2939", "#F5F7FA", "#AEB9C8"
 BLUE, ORANGE, LBLUE, PURPLE = "#0297DE", "#FC734D", "#5CC8FF", "#9B5CFF"
 FONT = "ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace"
 W = 960
@@ -139,7 +139,7 @@ text{{font-family:{FONT}}}
             o += f'<rect class="fade" style="animation-delay:{0.3+i*0.12:.2f}s" x="{x+.5}" y="{base-CH+GAP+.5}" width="55" height="{CH-1}" rx="2" fill="none" stroke="{DIM}" stroke-opacity=".6"/>'
         top = base - rows * (CH + GAP) + GAP if rows else base - CH + GAP
         o += f'<g class="fade" style="animation-delay:{0.5+i*0.12:.2f}s"><text x="{x+28}" y="{top-8}" font-size="16" font-weight="700" fill="{TEXT}" text-anchor="middle">{v:,}</text></g>'
-        o += f'<g class="fade" style="animation-delay:{0.5+i*0.12:.2f}s"><text x="{x+28}" y="{base+24}" font-size="12" fill="{DIM}" text-anchor="middle">{esc(name)}</text></g>'
+        o += f'<g class="fade" style="animation-delay:{0.5+i*0.12:.2f}s"><text x="{x+28}" y="{base+24}" font-size="13" font-weight="700" fill="{TEXT}" text-anchor="middle">{esc(name)}</text></g>'
     # --- languages: grid fills column by column ---------------------------
     langs = sorted(d["langs"].items(), key=lambda kv: -kv[1])
     total = sum(v for _, v in langs) or 1
@@ -161,8 +161,8 @@ text{{font-family:{FONT}}}
     for idx, (k, v) in enumerate(shown):
         y = 100 + idx * 26
         pct = 100 * v / total
-        o += (f'<g class="left" style="animation-delay:{0.8+idx*0.12:.2f}s"><rect x="566" y="{y-10}" width="11" height="11" rx="2" fill="{palette[idx]}"/>'
-              f'<text x="584" y="{y}" font-size="12" fill="{TEXT}">{esc(k)}</text><text x="698" y="{y}" font-size="12" fill="{DIM}" text-anchor="end">{pct:.1f}%</text></g>')
+        o += (f'<g class="left" style="animation-delay:{0.8+idx*0.12:.2f}s"><rect x="558" y="{y-10}" width="11" height="11" rx="2" fill="{palette[idx]}"/>'
+              f'<text x="576" y="{y}" font-size="13" font-weight="700" fill="{TEXT}">{esc(k)}</text><text x="702" y="{y}" font-size="13" font-weight="600" fill="{DIM}" text-anchor="end">{pct:.1f}%</text></g>')
     # --- activity (last 13 weeks) ----------------------------------------
     today = d["today"]
     start = today - timedelta(days=(today.weekday() + 1) % 7 + 7 * 12)
@@ -190,8 +190,8 @@ text{{font-family:{FONT}}}
         cur += 1
         day -= timedelta(days=1)
     if not d.get("mock"):
-        o += f'<g class="fade" style="animation-delay:1.4s"><text x="712" y="222" font-size="13" fill="{TEXT}">{active} active days</text>'
-        o += f'<text x="712" y="244" font-size="13" fill="{TEXT}">{cur} day streak</text></g>'
+        o += f'<g class="fade" style="animation-delay:1.4s"><text x="712" y="222" font-size="14" font-weight="700" fill="{TEXT}">{active} active days</text>'
+        o += f'<text x="712" y="244" font-size="14" font-weight="700" fill="{TEXT}">{cur} day streak</text></g>'
     return o + "</svg>\n"
 
 
